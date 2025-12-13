@@ -39,7 +39,12 @@ const getPrice = async (req, res) => {
 
 const getMultiplePrices = async (req, res) => {
   try {
-
+    const { symbols } = req.query;
+    if (!symbols || symbols.length === 0) {
+      return res.status(404).json({ error: 'Thiếu danh sách coin' });
+    }
+    const symbolList = symbols.split(',');
+    
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
