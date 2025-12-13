@@ -1,6 +1,6 @@
 const express = require("express");
 const path = require("path");
-// const routes = require("./routes");
+const routes = require("./routes");
 const session = require('express-session');
 const bodyParser = require("body-parser");
 // const cookieParser = require('cookie-parser');
@@ -43,7 +43,7 @@ app.get('/', (req, res) => {
   res.send('Server is running ✅');
 });
 
-// routes(app);
+routes(app);
 
 const server = app.listen(process.env.PORT || 3000, () => {
   console.log(`Server is running at http://localhost:${process.env.PORT || 3000}`);
